@@ -1,10 +1,11 @@
 package com.wacner.zoosim.domain.usecase
 
+import javax.inject.Inject
 import com.wacner.zoosim.domain.model.SessionDestination
 import com.wacner.zoosim.domain.repository.ExperimentRepository
 import com.wacner.zoosim.domain.repository.UserRepository
 
-class CheckSessionUseCase(
+class CheckSessionUseCase @Inject constructor(
     private val userRepository: UserRepository,
     private val experimentRepository: ExperimentRepository
 ) {

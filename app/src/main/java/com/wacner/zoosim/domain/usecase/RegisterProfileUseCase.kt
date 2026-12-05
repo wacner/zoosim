@@ -1,10 +1,11 @@
 package com.wacner.zoosim.domain.usecase
 
+import javax.inject.Inject
 import com.wacner.zoosim.domain.model.User
 import com.wacner.zoosim.domain.repository.UserRepository
 import com.wacner.zoosim.domain.util.Validators
 
-class RegisterProfileUseCase(private val userRepository: UserRepository) {
+class RegisterProfileUseCase @Inject constructor(private val userRepository: UserRepository) {
 
     suspend fun execute(user: User): RegistrationResult {
         val errors = listOfNotNull(

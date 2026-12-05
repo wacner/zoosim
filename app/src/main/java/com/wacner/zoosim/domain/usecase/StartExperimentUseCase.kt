@@ -1,5 +1,6 @@
 package com.wacner.zoosim.domain.usecase
 
+import javax.inject.Inject
 import com.wacner.zoosim.domain.engine.SimulationEngine
 import com.wacner.zoosim.domain.model.Animal
 import com.wacner.zoosim.domain.model.Area
@@ -13,7 +14,7 @@ import com.wacner.zoosim.domain.repository.ExperimentRepository
 import kotlin.math.ceil
 import kotlin.random.Random
 
-class StartExperimentUseCase(
+class StartExperimentUseCase @Inject constructor(
     private val experimentRepository: ExperimentRepository,
     private val areaRepository: AreaRepository,
     private val animalRepository: AnimalRepository,

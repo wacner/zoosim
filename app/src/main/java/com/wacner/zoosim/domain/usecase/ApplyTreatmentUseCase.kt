@@ -1,5 +1,6 @@
 package com.wacner.zoosim.domain.usecase
 
+import javax.inject.Inject
 import com.wacner.zoosim.domain.model.Animal
 import com.wacner.zoosim.domain.model.ClinicalRecord
 import com.wacner.zoosim.domain.model.ClinicalRecordType
@@ -17,7 +18,7 @@ sealed class TreatmentResult {
     data class Failure(val message: String) : TreatmentResult()
 }
 
-class ApplyTreatmentUseCase(
+class ApplyTreatmentUseCase @Inject constructor(
     private val animalRepository: AnimalRepository,
     private val areaRepository: AreaRepository,
     private val catalogRepository: CatalogRepository,

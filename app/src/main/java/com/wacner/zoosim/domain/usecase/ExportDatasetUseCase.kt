@@ -1,11 +1,12 @@
 package com.wacner.zoosim.domain.usecase
 
+import javax.inject.Inject
 import com.wacner.zoosim.domain.repository.AnimalRepository
 import com.wacner.zoosim.domain.repository.ClinicalRecordRepository
 import com.wacner.zoosim.domain.repository.ExperimentRepository
 import java.util.Locale
 
-class ExportDatasetUseCase(
+class ExportDatasetUseCase @Inject constructor(
     private val experimentRepository: ExperimentRepository,
     private val animalRepository: AnimalRepository,
     private val clinicalRecordRepository: ClinicalRecordRepository

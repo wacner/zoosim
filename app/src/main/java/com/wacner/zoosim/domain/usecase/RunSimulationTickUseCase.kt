@@ -1,5 +1,6 @@
 package com.wacner.zoosim.domain.usecase
 
+import javax.inject.Inject
 import com.wacner.zoosim.domain.engine.SimulationEngine
 import com.wacner.zoosim.domain.model.ClinicalRecordType
 import com.wacner.zoosim.domain.model.HealthState
@@ -19,7 +20,7 @@ data class TickOutcome(
     val finished: Boolean
 )
 
-class RunSimulationTickUseCase(
+class RunSimulationTickUseCase @Inject constructor(
     private val experimentRepository: ExperimentRepository,
     private val areaRepository: AreaRepository,
     private val animalRepository: AnimalRepository,
