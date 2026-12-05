@@ -25,9 +25,10 @@ class RunSimulationTickUseCase @Inject constructor(
     private val areaRepository: AreaRepository,
     private val animalRepository: AnimalRepository,
     private val catalogRepository: CatalogRepository,
-    private val clinicalRecordRepository: ClinicalRecordRepository,
-    private val random: Random = Random.Default
+    private val clinicalRecordRepository: ClinicalRecordRepository
 ) {
+
+    private val random: Random = Random.Default
 
     suspend fun execute(): TickOutcome? {
         val experiment = experimentRepository.getActive() ?: return null
