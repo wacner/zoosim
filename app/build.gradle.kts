@@ -44,14 +44,9 @@ android {
         }
     }
     testOptions {
-        unitTests.isReturnDefaultValues = true
-    }
-}
-
-junitPlatform {
-    filters {
-        engines {
-            include("junit-jupiter")
+        unitTests {
+            isReturnDefaultValues = true
+            all { it.useJUnitPlatform() }
         }
     }
 }
