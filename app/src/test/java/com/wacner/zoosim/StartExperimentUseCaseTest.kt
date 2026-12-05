@@ -11,6 +11,7 @@ import com.wacner.zoosim.fakes.FakeAreaRepository
 import com.wacner.zoosim.fakes.FakeClinicalRecordRepository
 import com.wacner.zoosim.fakes.FakeExperimentRepository
 import kotlin.math.abs
+import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue

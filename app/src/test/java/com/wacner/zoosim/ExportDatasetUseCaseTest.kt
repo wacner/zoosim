@@ -12,9 +12,9 @@ import com.wacner.zoosim.domain.usecase.ExportDatasetUseCase
 import com.wacner.zoosim.fakes.FakeAnimalRepository
 import com.wacner.zoosim.fakes.FakeClinicalRecordRepository
 import com.wacner.zoosim.fakes.FakeExperimentRepository
+import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import kotlinx.coroutines.test.runTest
 
@@ -138,7 +138,9 @@ class ExportDatasetUseCaseTest {
 
     @Test
     fun `falla si no existe un experimento activo`() = runTest {
-        assertThrows(IllegalStateException::class.java) { useCase.executeCsv() }
-        assertThrows(IllegalStateException::class.java) { useCase.executeJson() }
+        val csvError = runCatching { useCase.executeCsv() }.exceptionOrNull()
+        assertTrue(csvError is IllegalStateException)
+        val jsonError = runCatching { useCase.executeJson() }.exceptionOrNull()
+        assertTrue(jsonError is IllegalStateException)
     }
 }

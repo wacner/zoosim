@@ -3,9 +3,10 @@ package com.wacner.zoosim
 import com.wacner.zoosim.domain.model.User
 import com.wacner.zoosim.domain.usecase.RegisterProfileUseCase
 import com.wacner.zoosim.fakes.FakeUserRepository
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import kotlinx.coroutines.test.runTest
 
 @DisplayName("RegisterProfileUseCase: validación y registro del investigador")
