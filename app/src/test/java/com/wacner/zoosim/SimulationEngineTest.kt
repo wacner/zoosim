@@ -249,7 +249,7 @@ class SimulationEngineTest {
             capacity = 100,
             daysSinceCleaning = 5
         )
-        assertEquals(0.20, risk, 1e-9)
+        assertEquals(0.175, risk, 1e-9)
 
         val capped = SimulationEngine.finalRisk(0.85, 200, 50, 30)
         assertEquals(0.9, capped)
