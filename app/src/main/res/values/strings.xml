@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">ZooSim</string>
+    <string name="cd_animal_state">Estado de salud del animal</string>
+    <string name="cd_hunger_bar">Nivel de hambre</string>
+    <string name="cd_thirst_bar">Nivel de sed</string>
+    <string name="cd_farm_cell">Celda de terreno de la granja</string>
+</resources>

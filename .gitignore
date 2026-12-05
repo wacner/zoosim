@@ -16,3 +16,21 @@ bin-release/
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
+
+# Android/Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Backend
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+*.db
+.env
