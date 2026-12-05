@@ -11,9 +11,9 @@ import com.wacner.zoosim.fakes.FakeAreaRepository
 import com.wacner.zoosim.fakes.FakeClinicalRecordRepository
 import com.wacner.zoosim.fakes.FakeExperimentRepository
 import kotlin.math.abs
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import kotlinx.coroutines.test.runTest
 
 @DisplayName("StartExperimentUseCase: retícula dinámica y población inicial")
