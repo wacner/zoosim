@@ -29,8 +29,9 @@ class AreaDetailViewModel @Inject constructor(
     private val areaId: Long = savedStateHandle.get<Long>("areaId") ?: 0L
 
     val state: StateFlow<AreaDetailUiState> = combine(
-        areaRepository.getById(areaId)?.let { kotlinx.coroutines.flow.flowOf(it) }
-            ?: kotlinx.coroutines.flow.flowOf<Area?>(null),
+        kotlinx.coroutines.flow.flow {
+            emit(areaRepository.getById(areaId))
+        },
         animalRepository.observeByArea(areaId)
     ) { area, animals -> AreaDetailUiState(area, animals) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AreaDetailUiState())

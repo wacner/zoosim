@@ -20,7 +20,7 @@ class RegisterProfileUseCase(private val userRepository: UserRepository) {
     }
 
     sealed class RegistrationResult {
-        data object Success : RegistrationResult
+        data object Success : RegistrationResult()
         data class Error(val fieldErrors: Map<String, String>) : RegistrationResult()
     }
 }

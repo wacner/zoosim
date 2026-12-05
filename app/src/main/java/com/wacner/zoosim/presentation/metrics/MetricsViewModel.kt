@@ -27,7 +27,7 @@ import javax.inject.Inject
 @HiltViewModel
 class MetricsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    experimentRepository: ExperimentRepository,
+    private val experimentRepository: ExperimentRepository,
     private val animalRepository: AnimalRepository,
     private val clinicalRecordRepository: ClinicalRecordRepository,
     private val exportDatasetUseCase: ExportDatasetUseCase
