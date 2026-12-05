@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  android:
+    name: App Android (unit tests + build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.6"
+
+      - name: Unit tests (domain, JUnit 5)
+        run: gradle :app:testDebugUnitTest --no-daemon
+
+      - name: Assemble debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+  backend:
+    name: Backend FastAPI (smoke)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Smoke test (/health + endpoints)
+        env:
+          DATABASE_URL: sqlite:///./ci_zoosim.db
+        run: |
+          python - <<'PYEOF'
+          from fastapi.testclient import TestClient
+          from app.main import app
+
+          with TestClient(app) as client:
+              assert client.get("/health").status_code == 200
+
+              perfil = {
+                  "nombre": "Ana María Pérez",
+                  "email": "ana@ula.ve",
+                  "cedula": "V-12345678",
+                  "telefono": "+584141234567",
+                  "rol": "DOCENTE",
+              }
+              r = client.post("/api/v1/auth/sync-profile", json=perfil)
+              assert r.status_code == 200
+
+              exp = {
+                  "client_id": "ci-001",
+                  "especie": "BOVINOS",
+                  "raza": "Brahman",
+                  "proposito_productivo": "CARNE",
+                  "sexo": "HEMBRA",
+                  "clase_edad": "Joven",
+                  "hectareas": 12.0,
+                  "forraje_principal": "Pasto Cenchrus",
+                  "animales": [],
+              }
+              r = client.post("/api/v1/experiments/upload", json=exp)
+              assert r.status_code == 201
+              r = client.post("/api/v1/experiments/upload", json=exp)
+              assert r.status_code == 201
+
+              csv_content = (
+                  "ANIMAL_ID,ESPECIE,RAZA,TRATAMIENTO_ALIMENTICIO,PESO_INICIAL,PESO_FINAL,ESTADO_SALUD,DIAS_VIVO\n"
+                  "AN-001,BOVINOS,Brahman,Pasto Cenchrus,40.0,185.4,SANO,10\n"
+              )
+              r = client.post(
+                  "/api/v1/experiments/1/upload-csv",
+                  files={"file": ("dataset.csv", csv_content, "text/csv")},
+              )
+              assert r.status_code == 200
+              assert r.json()["filas_procesadas"] == 1
+
+          print("CI smoke: OK")
+          PYEOF
