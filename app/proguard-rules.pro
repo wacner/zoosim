@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keep class com.wacner.zoosim.data.local.entity.** { *; }
+-dontwarn androidx.room.paging.**
